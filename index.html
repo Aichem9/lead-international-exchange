@@ -307,10 +307,9 @@ const CATS = [
   { key: '교사 초청 연수', color: '#2563eb', icon: '🎓' },
   { key: '해외 국가 방문', color: '#059669', icon: '✈️' },
   { key: '국제 공동 수업', color: '#7c3aed', icon: '💻' },
-  { key: '상대국 방문',   color: '#ea580c', icon: '🤝' },
   { key: '기타',          color: '#64748b', icon: '📌' },
 ];
-const catOf = k => CATS.find(c => c.key === k) || CATS[4];
+const catOf = k => CATS.find(c => c.key === k) || CATS[CATS.length - 1];
 const catLabel = e => e.category === '기타' && e.category_detail ? `기타 · ${e.category_detail}` : e.category;
 
 const CODES = ('AD AE AF AG AI AL AM AO AR AS AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GH GI GL GM GN GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW').split(' ');
