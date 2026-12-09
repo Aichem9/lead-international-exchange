@@ -575,7 +575,8 @@ function openEdit(e, date) {
   editing = e ? e.id : null;
   $('editTitle').textContent = e ? '교류 활동 수정' : '교류 활동 등록';
   $('fDate').value = e ? e.event_date : (date || todayStr);
-  $('fEnd').value = e?.end_date || '';
+  $('fEnd').value = e?.end_date || $('fDate').value;
+  $('fEnd').min = $('fDate').value; prevStart = $('fDate').value;
   setCat(e ? e.category : null);
   $('fCustom').value = e?.category_detail || '';
   $('fSchool').value = e?.school || '';
@@ -591,6 +592,16 @@ function openEdit(e, date) {
   open('editOv');
   setTimeout(() => $('fSchool').focus(), 50);
 }
+// 시작일을 고르면 종료일이 따라옴 (종료일이 비었거나, 시작일과 같았거나, 시작일보다 빠를 때)
+let prevStart = '';
+function syncEnd() {
+  const st = $('fDate').value, en = $('fEnd').value;
+  if (st && (!en || en === prevStart || en < st)) $('fEnd').value = st;
+  $('fEnd').min = st || '';
+  prevStart = st;
+}
+$('fDate').addEventListener('input', syncEnd);
+$('fDate').addEventListener('change', syncEnd);
 function updCounter() { const n = $('fDesc').value.length; $('fCounter').textContent = `${n} / 300`; $('fCounter').classList.toggle('over', n >= 300); }
 $('fDesc').oninput = updCounter;
 
