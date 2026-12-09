@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>서울특별시교육청 LEAD 교사단 국제 교류 현황</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --navy:#0b2a5b; --blue:#1d4ed8; --bg:#f3f6fb; --card:#fff; --line:#e3e8f0;
+    --ink:#0f172a; --sub:#5b6577; --muted:#94a3b8; --radius:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+  button{font:inherit;cursor:pointer}
+  input,textarea,select{font:inherit;color:inherit}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 20px 60px}
+
+  header.top{background:linear-gradient(120deg,#0b2a5b 0%,#163f86 55%,#1d4ed8 100%);color:#fff;padding:26px 0 70px}
+  .top .wrap{padding-bottom:0}
+  .brand{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .brand small{display:block;opacity:.75;font-size:13px;letter-spacing:.04em;margin-bottom:4px}
+  .brand h1{margin:0;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em}
+  .yearbar{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px}
+  .yearbar button{background:none;border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px}
+  .yearbar button:hover{background:rgba(255,255,255,.18)}
+  .yearbar strong{font-size:20px;min-width:86px;text-align:center}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:10px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+  .btn:hover{border-color:#c7d2e3}
+  .btn.primary{background:#facc15;border-color:#facc15;color:#1e293b}
+  .btn.primary:hover{background:#fbbf24}
+  .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+  .btn.ghost:hover{background:rgba(255,255,255,.2)}
+  .btn.danger{color:#b91c1c;border-color:#fecaca}
+  .btn.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+  main{margin-top:-46px}
+  .grid{display:grid;gap:16px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+  .card h2{font-size:16px;margin:0 0 14px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .card h2 .hint{font-size:12px;color:var(--muted);font-weight:500}
+  .kpi .label{color:var(--sub);font-size:13px;font-weight:600}
+  .kpi .val{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+  .kpi .val span{font-size:15px;color:var(--sub);font-weight:600;margin-left:3px}
+  .kpi .foot{font-size:12px;color:var(--muted);margin-top:2px;min-height:18px}
+  .two{grid-template-columns:1fr 1.25fr;margin-top:16px}
+
+  .catrow{display:grid;grid-template-columns:150px 1fr 34px;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;cursor:pointer}
+  .catrow:hover{background:#f5f7fb}
+  .catrow.on{background:#eef3ff;outline:1px solid #c7d7fe}
+  .catrow .nm{font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .bar{height:12px;background:#eef1f6;border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px}
+  .catrow .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+  .months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px;padding-top:8px}
+  .mcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+  .mcol .stack{width:70%;max-width:30px;display:flex;flex-direction:column-reverse;border-radius:5px 5px 2px 2px;overflow:hidden;min-height:2px;background:#eef1f6}
+  .mcol .stack i{display:block}
+  .mcol .c{font-size:12px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .mcol .m{font-size:12px;color:var(--sub)}
+
+  .flags{display:flex;flex-wrap:wrap;gap:10px}
+  .flag-chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px;background:#fff;cursor:pointer}
+  .flag-chip:hover{border-color:#c7d2e3}
+  .flag-chip.on{border-color:var(--blue);background:#eef3ff}
+  .flag-chip img{width:34px;height:23px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .flag-chip b{font-size:14px}
+  .flag-chip em{font-style:normal;font-size:12px;color:#fff;background:var(--navy);border-radius:999px;padding:1px 8px;font-weight:700}
+  .empty{color:var(--muted);font-size:14px;padding:10px 2px}
+
+  .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .mon h3{margin:0 0 6px;font-size:14px;font-weight:700;display:flex;justify-content:space-between}
+  .mon h3 span{color:var(--muted);font-weight:600;font-size:12px}
+  .dows,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .dows div{font-size:11px;color:var(--muted);text-align:center;padding:2px 0}
+  .dows div:first-child{color:#e11d48}
+  .dows div:last-child{color:#2563eb}
+  .day{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;border-radius:7px;cursor:pointer;position:relative;font-variant-numeric:tabular-nums;border:0;background:none;padding:0;color:var(--ink)}
+  .day:hover{background:#eef3ff}
+  .day.sun{color:#e11d48}.day.sat{color:#2563eb}
+  .day.today{box-shadow:inset 0 0 0 1.5px var(--navy);font-weight:800}
+  .day.has{color:#fff;font-weight:700}
+  .day .pips{position:absolute;bottom:2px;display:flex;gap:2px}
+  .day .pips i{width:4px;height:4px;border-radius:50%;background:#fff}
+  .day.dim{opacity:.25}
+
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .search{flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
+  .fchip{display:inline-flex;align-items:center;gap:6px;background:#eef3ff;border:1px solid #c7d7fe;color:#1e3a8a;border-radius:999px;padding:4px 6px 4px 10px;font-size:13px;font-weight:600}
+  .fchip button{border:0;background:#c7d7fe;border-radius:50%;width:20px;height:20px;line-height:20px;padding:0;color:#1e3a8a}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:8px;border-left-width:5px}
+  .item .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .item .date{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+  .badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+  .item .school{font-size:16px;font-weight:700}
+  .item .ctry{display:flex;flex-wrap:wrap;gap:6px}
+  .cflag{display:inline-flex;align-items:center;gap:5px;font-size:13px;background:#f5f7fb;border-radius:6px;padding:3px 8px 3px 4px;font-weight:600}
+  .cflag img{width:22px;height:15px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .item p{margin:0;color:#334155;font-size:14px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+  .item .who{font-size:13px;color:var(--sub)}
+  .item .ops{display:flex;gap:6px;justify-content:flex-end;margin-top:auto}
+  .item .ops button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;color:var(--sub)}
+  .item .ops button:hover{color:var(--ink);border-color:#c7d2e3}
+
+  /* modal */
+  .ov{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:50;overflow:auto}
+  .ov.show{display:flex}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:620px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:22px 24px}
+  .modal h3{margin:0 0 16px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+  .x{border:0;background:#f1f5f9;border-radius:50%;width:32px;height:32px;font-size:18px;color:var(--sub)}
+  .field{margin-bottom:14px}
+  .field>label{display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:#334155}
+  .field>label .req{color:#e11d48}
+  .in{width:100%;border:1px solid #d5dce7;border-radius:10px;padding:10px 12px;background:#fff}
+  .in:focus{outline:2px solid #bfd3fe;border-color:var(--blue)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cats{display:flex;flex-wrap:wrap;gap:8px}
+  .cats label{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5dce7;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+  .cats input{display:none}
+  .cats label.on{color:#fff}
+  .counter{text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
+  .counter.over{color:#e11d48;font-weight:700}
+  .picker{position:relative}
+  .dd{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #d5dce7;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);max-height:260px;overflow:auto;z-index:5;display:none}
+  .dd.show{display:block}
+  .dd button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:8px 12px;text-align:left;font-size:14px}
+  .dd button:hover,.dd button.act{background:#eef3ff}
+  .dd img{width:28px;height:19px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .dd small{color:var(--muted);margin-left:auto}
+  .sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .sel .cflag button{border:0;background:none;color:var(--muted);padding:0 0 0 2px;font-size:15px;line-height:1}
+  .mfoot{display:flex;justify-content:space-between;gap:8px;margin-top:20px}
+  .mfoot .r{display:flex;gap:8px;margin-left:auto}
+  .err{color:#b91c1c;font-size:13px;margin-top:8px;min-height:18px}
+  .daylist{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .loading{padding:40px;text-align:center;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+
+  @media (max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.cal{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:640px){.cal{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}.catrow{grid-template-columns:120px 1fr 28px}.list{grid-template-columns:1fr}}
+  @media print{
+    body{background:#fff}
+    .actions,.yearbar button,.toolbar,.item .ops,.no-print{display:none!important}
+    header.top{padding:16px 0 20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    main{margin-top:12px}
+    .card{box-shadow:none;break-inside:avoid}
+    .day,.badge,.bar i,.mcol .stack i,.item,.flag-chip em{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div>
+        <small>Seoul Metropolitan Office of Education · LEAD Teachers</small>
+        <h1>서울특별시교육청 LEAD 교사단 국제 교류 현황</h1>
+      </div>
+      <div class="yearbar">
+        <button id="prevY" aria-label="이전 연도">‹</button>
+        <strong id="yearLbl">2026년</strong>
+        <button id="nextY" aria-label="다음 연도">›</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="addBtn">＋ 교류 활동 등록</button>
+      <button class="btn ghost" id="csvBtn">⬇ CSV 내보내기</button>
+      <button class="btn ghost" id="printBtn">🖨 인쇄·PDF 저장</button>
+      <button class="btn ghost" id="shareBtn">🔗 링크 복사</button>
+      <button class="btn ghost" id="pwBtn">🔒 비밀번호 변경</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="grid kpis">
+    <div class="card kpi"><div class="label">총 교류 활동</div><div class="val" id="kTotal">0<span>건</span></div><div class="foot" id="kTotalFoot"></div></div>
+    <div class="card kpi"><div class="label">교류 국가</div><div class="val" id="kCountry">0<span>개국</span></div><div class="foot" id="kCountryFoot"></div></div>
+    <div class="card kpi"><div class="label">방문 학교·기관</div><div class="val" id="kSchool">0<span>곳</span></div><div class="foot" id="kSchoolFoot"></div></div>
+    <div class="card kpi"><div class="label">활동 일수</div><div class="val" id="kDays">0<span>일</span></div><div class="foot" id="kDaysFoot"></div></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>활동 유형별 현황 <span class="hint">눌러서 필터</span></h2>
+      <div id="catStats"></div>
+    </div>
+    <div class="card">
+      <h2>월별 활동 <span class="hint" id="monthHint"></span></h2>
+      <div class="months" id="monthChart"></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>교류 국가 <span class="hint">국기를 눌러서 필터</span></h2>
+    <div class="flags" id="flagWall"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2><span id="calTitle">연간 캘린더</span> <span class="hint">날짜를 눌러 활동을 보거나 등록</span></h2>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>활동 목록 <span class="hint" id="listCount"></span></h2>
+    <div class="toolbar">
+      <input class="search" id="q" placeholder="학교·국가·교사·내용 검색" />
+      <span id="activeFilters"></span>
+    </div>
+    <div class="list" id="list"><div class="loading">불러오는 중…</div></div>
+  </section>
+
+  <footer>서울특별시교육청 LEAD 교사단 · 국제 교류 활동 공유 대시보드</footer>
+</main>
+
+<!-- 등록/수정 -->
+<div class="ov" id="editOv">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3><span id="editTitle">교류 활동 등록</span><button class="x" data-close>×</button></h3>
+    <div class="row2">
+      <div class="field"><label>시작일 <span class="req">*</span></label><input type="date" class="in" id="fDate" /></div>
+      <div class="field"><label>종료일 (여러 날일 때)</label><input type="date" class="in" id="fEnd" /></div>
+    </div>
+    <div class="field">
+      <label>활동 유형 <span class="req">*</span></label>
+      <div class="cats" id="fCats"></div>
+      <div id="customWrap" style="display:none;margin-top:8px">
+        <input class="in" id="fCustom" list="customList" maxlength="30" placeholder="항목 이름을 직접 입력 (예: 국제 교육 포럼 발표)" />
+        <datalist id="customList"></datalist>
+      </div>
+    </div>
+    <div class="field"><label>방문 학교·기관 <span class="req">*</span></label><input class="in" id="fSchool" maxlength="120" placeholder="예: Tashkent Presidential School" /></div>
+    <div class="field">
+      <label>해당 국가 <span class="req">*</span> <span style="font-weight:500;color:#94a3b8">· 여러 국가 선택 가능</span></label>
+      <div class="picker">
+        <input class="in" id="fCountryQ" placeholder="국가 이름 검색 (한글·영문) 후 Enter" autocomplete="off" />
+        <div class="dd" id="countryDD"></div>
+      </div>
+      <div class="sel" id="fCountries"></div>
+    </div>
+    <div class="field"><label>참여 교사</label><input class="in" id="fTeachers" maxlength="120" placeholder="예: 홍길동(○○고), 김철수(○○중)" /></div>
+    <div class="field">
+      <label>간략 소개 <span style="font-weight:500;color:#94a3b8">(300자 이내)</span></label>
+      <textarea class="in" id="fDesc" rows="5" maxlength="300" placeholder="활동 내용, 주요 성과 등을 간단히 적어 주세요."></textarea>
+      <div class="counter" id="fCounter">0 / 300</div>
+    </div>
+    <div class="err" id="editErr"></div>
+    <div class="mfoot">
+      <button class="btn danger" id="delBtn" style="display:none">삭제</button>
+      <div class="r"><button class="btn" data-close>취소</button><button class="btn blue" id="saveBtn">저장</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 날짜 상세 -->
+<div class="ov" id="dayOv">
+  <div class="modal">
+    <h3><span id="dayTitle"></span><button class="x" data-close>×</button></h3>
+    <div class="daylist" id="dayList"></div>
+    <div class="mfoot"><div class="r"><button class="btn blue" id="dayAdd">＋ 이 날짜에 등록</button></div></div>
+  </div>
+</div>
+
+<!-- 비밀번호 -->
+<div class="ov" id="passOv">
+  <div class="modal" style="max-width:420px">
+    <h3><span>교사단 비밀번호</span><button class="x" data-close>×</button></h3>
+    <p style="margin:0 0 12px;color:#5b6577;font-size:14px">등록·수정·삭제는 교사단 공용 비밀번호가 필요합니다. 보기는 누구나 가능합니다.</p>
+    <input type="password" class="in" id="passIn" placeholder="비밀번호" autocomplete="current-password" />
+    <div class="err" id="passErr"></div>
+    <div class="mfoot"><div class="r"><button class="btn" data-close>취소</button><button class="btn blue" id="passOk">확인</button></div></div>
+  </div>
+</div>
+
+<!-- 비밀번호 변경 -->
+<div class="ov" id="pwOv">
+  <div class="modal" style="max-width:420px">
+    <h3><span>비밀번호 변경</span><button class="x" data-close>×</button></h3>
+    <div class="field"><label>현재 비밀번호</label><input type="password" class="in" id="pwOld" /></div>
+    <div class="field"><label>새 비밀번호 (6자 이상)</label><input type="password" class="in" id="pwNew" /></div>
+    <div class="err" id="pwErr"></div>
+    <div class="mfoot"><div class="r"><button class="btn" data-close>취소</button><button class="btn blue" id="pwOk">변경</button></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://adnnnahunrornvqbtrlq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_36rJWx7zo_jfnQAz9X3vSQ_L57Hsktn';
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+
+/* ---------- 상수 ---------- */
+const CATS = [
+  { key: '교사 초청 연수', color: '#2563eb', icon: '🎓' },
+  { key: '해외 국가 방문', color: '#059669', icon: '✈️' },
+  { key: '국제 공동 수업', color: '#7c3aed', icon: '💻' },
+  { key: '상대국 방문',   color: '#ea580c', icon: '🤝' },
+  { key: '기타',          color: '#64748b', icon: '📌' },
+];
+const catOf = k => CATS.find(c => c.key === k) || CATS[4];
+const catLabel = e => e.category === '기타' && e.category_detail ? `기타 · ${e.category_detail}` : e.category;
+
+const CODES = ('AD AE AF AG AI AL AM AO AR AS AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GH GI GL GM GN GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW').split(' ');
+const ALIAS = { GB:'UK 영국 잉글랜드 England Britain 스코틀랜드 Scotland', US:'USA 미합중국 America 아메리카', KR:'대한민국 South Korea', KP:'북한', CN:'중국 China PRC', TW:'타이완 대만', VN:'월남 Vietnam', CZ:'체코 Czechia', NL:'네덜란드 화란 Holland', TR:'튀르키예 터키 Turkey', AE:'UAE 아랍에미리트 두바이', UZ:'우즈벡', RU:'러시아', DE:'독일 Germany', JP:'일본 Japan', PH:'필리핀', NZ:'뉴질랜드', AU:'호주 오스트레일리아', CH:'스위스', MM:'미얀마 버마', CI:'코트디부아르 아이보리코스트', SZ:'에스와티니 스와질란드', MK:'북마케도니아' };
+let dnKo, dnEn;
+try { dnKo = new Intl.DisplayNames(['ko'], { type: 'region' }); dnEn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+const COUNTRIES = CODES.map(c => ({
+  code: c,
+  ko: (dnKo && dnKo.of(c)) || c,
+  en: (dnEn && dnEn.of(c)) || c,
+})).map(o => ({ ...o, hay: `${o.ko} ${o.en} ${o.code} ${ALIAS[o.code] || ''}`.toLowerCase().replace(/\s+/g, ' ') }))
+  .sort((a, b) => a.ko.localeCompare(b.ko, 'ko'));
+const cName = code => (COUNTRIES.find(c => c.code === code) || { ko: code }).ko;
+const flagUrl = (code, w = 40) => `https://flagcdn.com/w${w}/${code.toLowerCase()}.png`;
+const flagImg = (code, w = 40) => `<img src="${flagUrl(code, w)}" srcset="${flagUrl(code, w * 2)} 2x" alt="${esc(cName(code))} 국기" loading="lazy" />`;
+
+/* ---------- 상태 ---------- */
+const today = new Date();
+const todayStr = ymd(today);
+let year = Number(new URLSearchParams(location.search).get('year')) || today.getFullYear();
+let all = [];
+let filter = { cat: null, country: null, q: '' };
+let editing = null;           // 수정 중인 레코드 id
+let selCountries = [];
+let pendingAction = null;
+
+/* ---------- 유틸 ---------- */
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+function ymd(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function parse(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function fmtRange(e) {
+  const a = parse(e.event_date);
+  const s = `${a.getMonth() + 1}.${a.getDate()}`;
+  if (!e.end_date || e.end_date === e.event_date) return `${s} (${'일월화수목금토'[a.getDay()]})`;
+  const b = parse(e.end_date);
+  const t = b.getFullYear() !== a.getFullYear() ? `${b.getFullYear()}.${b.getMonth() + 1}.${b.getDate()}` : `${b.getMonth() + 1}.${b.getDate()}`;
+  return `${s} ~ ${t}`;
+}
+const $ = id => document.getElementById(id);
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
+const store = {
+  get(k) { try { return sessionStorage.getItem(k); } catch (e) { return store._m[k] || null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { store._m[k] = v; } },
+  del(k) { try { sessionStorage.removeItem(k); } catch (e) { delete store._m[k]; } },
+  _m: {},
+};
+function covers(e, d) { return e.event_date <= d && d <= (e.end_date || e.event_date); }
+function inYear(e, y) { const s = `${y}-01-01`, t = `${y}-12-31`; return e.event_date <= t && (e.end_date || e.event_date) >= s; }
+
+/* ---------- 데이터 ---------- */
+async function load() {
+  const { data, error } = await sb.from('lead_exchanges').select('*').order('event_date', { ascending: true });
+  if (error) { $('list').innerHTML = `<div class="empty">데이터를 불러오지 못했습니다: ${esc(error.message)}</div>`; return; }
+  all = data || [];
+  render();
+}
+
+function yearItems() { return all.filter(e => inYear(e, year)); }
+function matches(e) {
+  if (filter.cat && e.category !== filter.cat) return false;
+  if (filter.country && !(e.countries || []).includes(filter.country)) return false;
+  if (filter.q) {
+    const hay = [e.school, e.teachers, e.description, catLabel(e), ...(e.countries || []).map(c => cName(c) + ' ' + c)].join(' ').toLowerCase();
+    if (!hay.includes(filter.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+/* ---------- 렌더 ---------- */
+function render() {
+  $('yearLbl').textContent = `${year}년`;
+  document.title = `${year} 서울특별시교육청 LEAD 교사단 국제 교류 현황`;
+  const items = yearItems();
+  renderKpis(items);
+  renderCats(items);
+  renderMonths(items);
+  renderFlags(items);
+  renderCal(items.filter(matches));
+  renderList(items.filter(matches));
+  renderFilters();
+}
+
+function renderKpis(items) {
+  const countries = new Set(items.flatMap(e => e.countries || []));
+  const schools = new Set(items.map(e => e.school.trim()));
+  const days = new Set();
+  items.forEach(e => {
+    let d = parse(e.event_date); const end = parse(e.end_date || e.event_date);
+    for (let i = 0; d <= end && i < 400; i++) { if (d.getFullYear() === year) days.add(ymd(d)); d.setDate(d.getDate() + 1); }
+  });
+  $('kTotal').innerHTML = `${items.length}<span>건</span>`;
+  $('kCountry').innerHTML = `${countries.size}<span>개국</span>`;
+  $('kSchool').innerHTML = `${schools.size}<span>곳</span>`;
+  $('kDays').innerHTML = `${days.size}<span>일</span>`;
+  const top = topCountries(items)[0];
+  $('kCountryFoot').textContent = top ? `최다 교류: ${cName(top[0])} ${top[1]}건` : '';
+  const multi = items.filter(e => (e.countries || []).length > 1).length;
+  $('kTotalFoot').textContent = multi ? `다국가 활동 ${multi}건 포함` : '';
+  const upcoming = items.filter(e => e.event_date > todayStr).length;
+  $('kDaysFoot').textContent = upcoming ? `예정 활동 ${upcoming}건` : '';
+  $('kSchoolFoot').textContent = '';
+}
+function topCountries(items) {
+  const m = {};
+  items.forEach(e => (e.countries || []).forEach(c => m[c] = (m[c] || 0) + 1));
+  return Object.entries(m).sort((a, b) => b[1] - a[1] || cName(a[0]).localeCompare(cName(b[0]), 'ko'));
+}
+
+function renderCats(items) {
+  const max = Math.max(1, ...CATS.map(c => items.filter(e => e.category === c.key).length));
+  $('catStats').innerHTML = CATS.map(c => {
+    const n = items.filter(e => e.category === c.key).length;
+    let sub = '';
+    if (c.key === '기타') {
+      const det = [...new Set(items.filter(e => e.category === '기타' && e.category_detail).map(e => e.category_detail))];
+      if (det.length) sub = `<div style="grid-column:1/-1;font-size:12px;color:#94a3b8;padding-left:17px">${det.map(esc).join(' · ')}</div>`;
+    }
+    return `<div class="catrow ${filter.cat === c.key ? 'on' : ''}" data-cat="${esc(c.key)}">
+      <div class="nm"><span class="dot" style="background:${c.color}"></span>${c.icon} ${esc(c.key)}</div>
+      <div class="bar"><i style="width:${(n / max) * 100}%;background:${c.color}"></i></div>
+      <div class="n">${n}</div>${sub}</div>`;
+  }).join('');
+}
+
+function renderMonths(items) {
+  const per = Array.from({ length: 12 }, () => ({}));
+  items.forEach(e => { const d = parse(e.event_date); if (d.getFullYear() === year) { const m = per[d.getMonth()]; m[e.category] = (m[e.category] || 0) + 1; } });
+  const totals = per.map(m => Object.values(m).reduce((a, b) => a + b, 0));
+  const max = Math.max(1, ...totals);
+  const best = totals.indexOf(Math.max(...totals));
+  $('monthHint').textContent = totals[best] ? `가장 활발한 달: ${best + 1}월` : '';
+  $('monthChart').innerHTML = per.map((m, i) => {
+    const t = totals[i];
+    const segs = CATS.filter(c => m[c.key]).map(c => `<i style="height:${(m[c.key] / max) * 110}px;background:${c.color}" title="${esc(c.key)} ${m[c.key]}건"></i>`).join('');
+    return `<div class="mcol"><div class="c">${t || ''}</div><div class="stack">${segs}</div><div class="m">${i + 1}월</div></div>`;
+  }).join('');
+}
+
+function renderFlags(items) {
+  const list = topCountries(items);
+  $('flagWall').innerHTML = list.length ? list.map(([c, n]) =>
+    `<button class="flag-chip ${filter.country === c ? 'on' : ''}" data-country="${c}">${flagImg(c)}<b>${esc(cName(c))}</b><em>${n}</em></button>`).join('')
+    : `<div class="empty">${year}년에 등록된 교류 국가가 아직 없습니다.</div>`;
+}
+
+function renderCal(items) {
+  const filtered = !!(filter.cat || filter.country || filter.q);
+  $('calTitle').textContent = `${year}년 연간 캘린더`;
+  let html = '';
+  for (let m = 0; m < 12; m++) {
+    const first = new Date(year, m, 1), n = new Date(year, m + 1, 0).getDate();
+    const cnt = items.filter(e => { const d = parse(e.event_date); return d.getFullYear() === year && d.getMonth() === m; }).length;
+    let cells = '';
+    for (let i = 0; i < first.getDay(); i++) cells += '<div></div>';
+    for (let d = 1; d <= n; d++) {
+      const ds = ymd(new Date(year, m, d));
+      const evs = items.filter(e => covers(e, ds));
+      const wd = (first.getDay() + d - 1) % 7;
+      let cls = 'day' + (wd === 0 ? ' sun' : wd === 6 ? ' sat' : '') + (ds === todayStr ? ' today' : '');
+      let style = '';
+      if (evs.length) {
+        cls += ' has';
+        const cols = [...new Set(evs.map(e => catOf(e.category).color))];
+        style = cols.length === 1 ? `background:${cols[0]}` : `background:linear-gradient(135deg,${cols.map((c, i) => `${c} ${i / cols.length * 100}%,${c} ${(i + 1) / cols.length * 100}%`).join(',')})`;
+      }
+      const pips = evs.length > 1 ? `<span class="pips">${'<i></i>'.repeat(Math.min(evs.length, 3))}</span>` : '';
+      const tip = evs.map(e => `${catLabel(e)} · ${e.school}`).join('\n');
+      cells += `<button class="${cls}" style="${style}" data-day="${ds}" title="${esc(tip)}">${d}${pips}</button>`;
+    }
+    html += `<div class="mon"><h3>${m + 1}월 <span>${cnt ? cnt + '건' : ''}</span></h3>
+      <div class="dows"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
+      <div class="days">${cells}</div></div>`;
+  }
+  $('cal').innerHTML = html;
+}
+
+function itemCard(e) {
+  const c = catOf(e.category);
+  return `<article class="item" style="border-left-color:${c.color}">
+    <div class="meta"><span class="date">${fmtRange(e)}</span><span class="badge" style="background:${c.color}">${c.icon} ${esc(catLabel(e))}</span></div>
+    <div class="school">${esc(e.school)}</div>
+    <div class="ctry">${(e.countries || []).map(k => `<span class="cflag">${flagImg(k)}${esc(cName(k))}</span>`).join('')}</div>
+    ${e.description ? `<p>${esc(e.description)}</p>` : ''}
+    ${e.teachers ? `<div class="who">👩‍🏫 ${esc(e.teachers)}</div>` : ''}
+    <div class="ops"><button data-edit="${e.id}">수정</button></div>
+  </article>`;
+}
+function renderList(items) {
+  const sorted = [...items].sort((a, b) => b.event_date.localeCompare(a.event_date));
+  $('listCount').textContent = `${sorted.length}건`;
+  $('list').innerHTML = sorted.length ? sorted.map(itemCard).join('')
+    : `<div class="empty">${yearItems().length ? '조건에 맞는 활동이 없습니다.' : `${year}년에 등록된 활동이 없습니다. ‘교류 활동 등록’ 또는 캘린더의 날짜를 눌러 시작해 보세요.`}</div>`;
+}
+function renderFilters() {
+  const chips = [];
+  if (filter.cat) chips.push(`<span class="fchip">${esc(filter.cat)} <button data-clear="cat">×</button></span>`);
+  if (filter.country) chips.push(`<span class="fchip">${flagImg(filter.country).replace('/>', 'style="width:18px;height:12px;border-radius:2px"/>')} ${esc(cName(filter.country))} <button data-clear="country">×</button></span>`);
+  $('activeFilters').innerHTML = chips.join(' ');
+}
+
+/* ---------- 이벤트: 대시보드 ---------- */
+$('prevY').onclick = () => { year--; syncUrl(); render(); };
+$('nextY').onclick = () => { year++; syncUrl(); render(); };
+function syncUrl() { try { const u = new URL(location.href); u.searchParams.set('year', year); history.replaceState(null, '', u); } catch (e) {} }
+$('catStats').onclick = ev => { const r = ev.target.closest('[data-cat]'); if (!r) return; filter.cat = filter.cat === r.dataset.cat ? null : r.dataset.cat; render(); };
+$('flagWall').onclick = ev => { const r = ev.target.closest('[data-country]'); if (!r) return; filter.country = filter.country === r.dataset.country ? null : r.dataset.country; render(); };
+$('activeFilters').onclick = ev => { const b = ev.target.closest('[data-clear]'); if (!b) return; filter[b.dataset.clear] = null; render(); };
+$('q').oninput = ev => { filter.q = ev.target.value.trim(); renderCal(yearItems().filter(matches)); renderList(yearItems().filter(matches)); };
+$('cal').onclick = ev => { const b = ev.target.closest('[data-day]'); if (b) openDay(b.dataset.day); };
+$('list').onclick = ev => { const b = ev.target.closest('[data-edit]'); if (b) openEdit(all.find(e => e.id === b.dataset.edit)); };
+$('dayList').onclick = ev => { const b = ev.target.closest('[data-edit]'); if (b) { close('dayOv'); openEdit(all.find(e => e.id === b.dataset.edit)); } };
+$('addBtn').onclick = () => openEdit(null, year === today.getFullYear() ? todayStr : `${year}-01-01`);
+$('printBtn').onclick = () => window.print();
+$('shareBtn').onclick = async () => {
+  const u = new URL(location.href); u.searchParams.set('year', year);
+  try { await navigator.clipboard.writeText(u.toString()); toast('공유 링크를 복사했습니다'); } catch (e) { prompt('아래 링크를 복사하세요', u.toString()); }
+};
+$('csvBtn').onclick = () => {
+  const rows = [['시작일', '종료일', '활동 유형', '세부 항목', '방문 학교·기관', '국가', '국가 코드', '참여 교사', '간략 소개']];
+  yearItems().forEach(e => rows.push([e.event_date, e.end_date || '', e.category, e.category_detail || '', e.school,
+    (e.countries || []).map(cName).join(', '), (e.countries || []).join(', '), e.teachers || '', e.description || '']));
+  const csv = '﻿' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `LEAD_국제교류_${year}.csv`; a.click(); URL.revokeObjectURL(a.href);
+};
+
+/* ---------- 모달 공통 ---------- */
+function open(id) { $(id).classList.add('show'); }
+function close(id) { $(id).classList.remove('show'); }
+document.querySelectorAll('.ov').forEach(ov => {
+  ov.addEventListener('click', ev => { if (ev.target === ov || ev.target.closest('[data-close]')) close(ov.id); });
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('.ov.show').forEach(o => close(o.id)); });
+
+/* ---------- 날짜 상세 ---------- */
+let dayCur = null;
+function openDay(ds) {
+  dayCur = ds;
+  const d = parse(ds);
+  $('dayTitle').textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`;
+  const evs = all.filter(e => covers(e, ds));
+  $('dayList').innerHTML = evs.length ? evs.map(itemCard).join('') : '<div class="empty">이 날짜에 등록된 교류 활동이 없습니다.</div>';
+  open('dayOv');
+}
+$('dayAdd').onclick = () => { close('dayOv'); openEdit(null, dayCur); };
+
+/* ---------- 등록/수정 폼 ---------- */
+$('fCats').innerHTML = CATS.map(c => `<label data-c="${esc(c.key)}"><input type="radio" name="cat" value="${esc(c.key)}">${c.icon} ${esc(c.key)}</label>`).join('');
+function setCat(k) {
+  $('fCats').querySelectorAll('label').forEach(l => {
+    const on = l.dataset.c === k; l.classList.toggle('on', on);
+    l.style.background = on ? catOf(l.dataset.c).color : ''; l.style.borderColor = on ? catOf(l.dataset.c).color : '';
+    l.querySelector('input').checked = on;
+  });
+  $('customWrap').style.display = k === '기타' ? 'block' : 'none';
+}
+$('fCats').onclick = ev => { const l = ev.target.closest('label'); if (l) { ev.preventDefault(); setCat(l.dataset.c); } };
+const curCat = () => ($('fCats').querySelector('input:checked') || {}).value;
+
+function openEdit(e, date) {
+  editing = e ? e.id : null;
+  $('editTitle').textContent = e ? '교류 활동 수정' : '교류 활동 등록';
+  $('fDate').value = e ? e.event_date : (date || todayStr);
+  $('fEnd').value = e?.end_date || '';
+  setCat(e ? e.category : null);
+  $('fCustom').value = e?.category_detail || '';
+  $('fSchool').value = e?.school || '';
+  $('fTeachers').value = e?.teachers || '';
+  $('fDesc').value = e?.description || '';
+  selCountries = [...(e?.countries || [])];
+  $('fCountryQ').value = '';
+  $('countryDD').classList.remove('show');
+  $('delBtn').style.display = e ? '' : 'none';
+  $('editErr').textContent = '';
+  $('customList').innerHTML = [...new Set(all.map(x => x.category_detail).filter(Boolean))].map(v => `<option value="${esc(v)}">`).join('');
+  renderSel(); updCounter();
+  open('editOv');
+  setTimeout(() => $('fSchool').focus(), 50);
+}
+function updCounter() { const n = $('fDesc').value.length; $('fCounter').textContent = `${n} / 300`; $('fCounter').classList.toggle('over', n >= 300); }
+$('fDesc').oninput = updCounter;
+
+function renderSel() {
+  $('fCountries').innerHTML = selCountries.map(c => `<span class="cflag">${flagImg(c)}${esc(cName(c))}<button data-rm="${c}" aria-label="삭제">×</button></span>`).join('')
+    || '<span style="font-size:13px;color:#94a3b8">선택한 국가가 여기에 국기와 함께 표시됩니다.</span>';
+}
+$('fCountries').onclick = ev => { const b = ev.target.closest('[data-rm]'); if (b) { selCountries = selCountries.filter(c => c !== b.dataset.rm); renderSel(); } };
+
+let ddIdx = 0, ddRes = [];
+function searchCountries(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return COUNTRIES.filter(c => !selCountries.includes(c.code)).slice(0, 0);
+  const exact = [], starts = [], inc = [];
+  COUNTRIES.forEach(c => {
+    if (selCountries.includes(c.code)) return;
+    if (c.ko.toLowerCase() === q || c.code.toLowerCase() === q || (ALIAS[c.code] || '').toLowerCase().split(' ').includes(q)) exact.push(c);
+    else if (c.ko.toLowerCase().startsWith(q) || c.en.toLowerCase().startsWith(q) || c.code.toLowerCase() === q) starts.push(c);
+    else if (c.hay.includes(q)) inc.push(c);
+  });
+  return [...exact, ...starts, ...inc].slice(0, 12);
+}
+function renderDD() {
+  const dd = $('countryDD');
+  if (!ddRes.length) { dd.innerHTML = $('fCountryQ').value.trim() ? '<div class="empty" style="padding:10px 12px">검색 결과가 없습니다.</div>' : ''; dd.classList.toggle('show', !!$('fCountryQ').value.trim()); return; }
+  dd.innerHTML = ddRes.map((c, i) => `<button type="button" data-pick="${c.code}" class="${i === ddIdx ? 'act' : ''}">${flagImg(c.code)}<span>${esc(c.ko)}</span><small>${esc(c.en)}</small></button>`).join('');
+  dd.classList.add('show');
+}
+$('fCountryQ').oninput = ev => { ddRes = searchCountries(ev.target.value); ddIdx = 0; renderDD(); };
+$('fCountryQ').onkeydown = ev => {
+  if (ev.isComposing || ev.keyCode === 229) return; // 한글 입력 조합 중 Enter 중복 방지
+  if (ev.key === 'ArrowDown') { ev.preventDefault(); ddIdx = Math.min(ddIdx + 1, ddRes.length - 1); renderDD(); }
+  else if (ev.key === 'ArrowUp') { ev.preventDefault(); ddIdx = Math.max(ddIdx - 1, 0); renderDD(); }
+  else if (ev.key === 'Enter') { ev.preventDefault(); if (ddRes[ddIdx]) pick(ddRes[ddIdx].code); }
+  else if (ev.key === 'Backspace' && !ev.target.value && selCountries.length) { selCountries.pop(); renderSel(); }
+};
+$('countryDD').onmousedown = ev => { const b = ev.target.closest('[data-pick]'); if (b) { ev.preventDefault(); pick(b.dataset.pick); } };
+$('fCountryQ').onblur = () => setTimeout(() => $('countryDD').classList.remove('show'), 120);
+function pick(code) {
+  if (!selCountries.includes(code)) selCountries.push(code);
+  $('fCountryQ').value = ''; ddRes = []; renderDD(); renderSel(); $('fCountryQ').focus();
+}
+
+/* ---------- 비밀번호 ---------- */
+function withPass(fn) {
+  const p = store.get('leadPass');
+  if (p) return fn(p);
+  pendingAction = fn; $('passIn').value = ''; $('passErr').textContent = ''; open('passOv'); setTimeout(() => $('passIn').focus(), 50);
+}
+async function submitPass() {
+  const p = $('passIn').value;
+  if (!p) return;
+  const { data, error } = await sb.rpc('lead_check_pass', { p_pass: p });
+  if (error || !data) { $('passErr').textContent = '비밀번호가 올바르지 않습니다.'; return; }
+  store.set('leadPass', p); close('passOv');
+  const fn = pendingAction; pendingAction = null; if (fn) fn(p);
+}
+$('passOk').onclick = submitPass;
+$('passIn').onkeydown = ev => { if (ev.key === 'Enter') submitPass(); };
+function isAuthErr(error) { return error && (error.code === '28P01' || /비밀번호/.test(error.message || '')); }
+
+$('pwBtn').onclick = () => { $('pwOld').value = ''; $('pwNew').value = ''; $('pwErr').textContent = ''; open('pwOv'); };
+$('pwOk').onclick = async () => {
+  const { error } = await sb.rpc('lead_change_pass', { p_old: $('pwOld').value, p_new: $('pwNew').value });
+  if (error) { $('pwErr').textContent = error.message; return; }
+  store.set('leadPass', $('pwNew').value); close('pwOv'); toast('비밀번호를 변경했습니다. 교사단에 새 비밀번호를 공유해 주세요.');
+};
+
+/* ---------- 저장/삭제 ---------- */
+$('saveBtn').onclick = () => {
+  const cat = curCat();
+  const v = {
+    date: $('fDate').value, end: $('fEnd').value || null, school: $('fSchool').value.trim(),
+    custom: $('fCustom').value.trim(), desc: $('fDesc').value.trim(), teachers: $('fTeachers').value.trim(),
+  };
+  const err = !v.date ? '시작일을 입력해 주세요.' : (v.end && v.end < v.date) ? '종료일이 시작일보다 빠릅니다.'
+    : !cat ? '활동 유형을 선택해 주세요.' : (cat === '기타' && !v.custom) ? '기타 항목 이름을 직접 입력해 주세요.'
+    : !v.school ? '방문 학교·기관을 입력해 주세요.' : !selCountries.length ? '국가를 한 개 이상 선택해 주세요.'
+    : v.desc.length > 300 ? '간략 소개는 300자 이내로 작성해 주세요.' : '';
+  if (err) { $('editErr').textContent = err; return; }
+  withPass(async p => {
+    $('saveBtn').disabled = true;
+    const { error } = await sb.rpc('lead_save_exchange', {
+      p_pass: p, p_id: editing, p_event_date: v.date, p_end_date: v.end === v.date ? null : v.end, p_category: cat,
+      p_category_detail: cat === '기타' ? v.custom : null, p_school: v.school, p_countries: selCountries,
+      p_description: v.desc, p_teachers: v.teachers,
+    });
+    $('saveBtn').disabled = false;
+    if (error) { if (isAuthErr(error)) store.del('leadPass'); $('editErr').textContent = '저장 실패: ' + error.message; return; }
+    close('editOv'); toast(editing ? '수정했습니다' : '등록했습니다');
+    const y = Number(v.date.slice(0, 4)); if (y !== year) { year = y; syncUrl(); }
+    load();
+  });
+};
+$('delBtn').onclick = () => {
+  if (!editing || !confirm('이 활동을 삭제할까요? 되돌릴 수 없습니다.')) return;
+  withPass(async p => {
+    const { error } = await sb.rpc('lead_delete_exchange', { p_pass: p, p_id: editing });
+    if (error) { if (isAuthErr(error)) store.del('leadPass'); $('editErr').textContent = '삭제 실패: ' + error.message; return; }
+    close('editOv'); toast('삭제했습니다'); load();
+  });
+};
+
+syncUrl();
+load();
+</script>
+</body>
+</html>
